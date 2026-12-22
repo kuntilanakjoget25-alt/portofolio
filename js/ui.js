@@ -157,8 +157,25 @@
       });
     });
   }
-})();
 
+  /* prototype Figma: dimuat hanya saat tombol diklik */
+  d.querySelectorAll(".emb-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = $(btn.dataset.target),
+        open = btn.getAttribute("aria-expanded") === "true";
+      if (!open && !box.querySelector("iframe")) {
+        var f = d.createElement("iframe");
+        f.src = btn.dataset.embed;
+        f.title = "Prototype Figma";
+        f.loading = "lazy";
+        f.allowFullscreen = true;
+        box.insertBefore(f, box.firstChild);
+      }
+      box.hidden = open;
+      btn.setAttribute("aria-expanded", String(!open));
+    });
+  });
+})();
 /* menu HP */
 (function () {
   var t = document.querySelector(".top");
