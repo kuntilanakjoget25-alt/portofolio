@@ -1286,3 +1286,10 @@ footer {
   .art:has(.web),.art:has(.one){aspect-ratio:auto;height:250px}
   .logo{font-size:20px}
 }
+/* perbaikan HP: tinggi area gambar mengikuti isinya */
+@media (max-width:560px){
+  .art:has(.web),.art:has(.one){display:block;height:auto;min-height:0}
+  .pics.web,.pics.one{height:auto;grid-template-rows:none}
+  .pics.web img{height:auto;aspect-ratio:16/10}
+  .pics.one img{height:260px}
+}
