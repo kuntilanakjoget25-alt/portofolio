@@ -67,5 +67,21 @@ window.I18N = {
   "Aku sedang menerima proyek baru. Kirim ceritamu, aku balas secepatnya.": "I'm open to new projects. Send me your story and I'll reply soon.",
   "Dibuat dengan semangat dan kopi · 2026 Revaldi Dava Saputra": "Made with energy and coffee · 2026 Revaldi Dava Saputra",
   "Lagu bawaan": "Built-in tune",
-  "Pilih lagu": "Choose a song"
+  "Pilih lagu": "Choose a song",
+  "Desain": "Design",
+  "Skema": "Wiring",
+  "Website AI": "AI Website",
+  "Tim 5 orang": "Team of 5",
+  "Proyek pribadi": "Personal project",
+  "Ekspresi Wajah": "Facial Expressions",
+  "Jam Digital": "Digital Clock",
+  "Buka website": "Visit website",
+  "Desain Figma": "Figma design",
+  "Simulasi Wokwi": "Wokwi simulation",
+  "Peranku: Frontend & UI/UX · HTML, CSS, JS": "My role: Frontend & UI/UX · HTML, CSS, JS",
+  "Tim: Revaldi, Ezar, Setiono, Vira, Saffa": "Team: Revaldi, Ezar, Setiono, Vira, Saffa",
+  "Modul di PENS tersebar di banyak tempat, termasuk website pribadi dosen. Moduloka menyatukannya, jadi modul tinggal dicari.": "Course modules at PENS are scattered, some on lecturers' own websites. Moduloka brings them together so you can just search.",
+  "AI untuk mahasiswa Manajemen Bisnis yang tidak langsung memberi jawaban instan: pengguna dipandu bertanya-jawab sampai paham, lalu dievaluasi. Ada AI studi kasus dan chatbot biasa.": "An AI for Business Management students that doesn't hand out instant answers: it guides you through questions until you understand, then evaluates you. It has a case study AI and a regular chatbot.",
+  "Proyek ekspresi wajah memakai ESP32-C3, layar OLED, sensor gerak MPU6050, dan push button.": "A facial expression project using an ESP32-C3, an OLED screen, an MPU6050 motion sensor, and a push button.",
+  "Jam digital dengan layar TFT LCD dan buzzer. Simulasinya memakai ESP32; rencananya pindah ke ESP8266 dan layar TFT diganti layar HP.": "A digital clock with a TFT LCD and a buzzer. The simulation uses an ESP32; the plan is to move to an ESP8266 and replace the TFT with a phone screen."
 };

@@ -1261,3 +1261,28 @@ footer {
     animation: none;
   }
 }
+
+/* menu */
+.ln{display:flex;gap:6px}
+#mn{display:none}
+/* kartu proyek baru */
+.pics.web{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}
+.pics.web figure:first-child{grid-column:1/-1}
+.pics.web img{object-position:top}
+.pics.one{grid-template-columns:1fr}
+.pics.one img{object-fit:contain;background:#333}
+.art:has(.web),.art:has(.one){aspect-ratio:4/3}
+.role{margin-top:12px;color:var(--mute)}
+.pbd p.role{text-transform:none}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:1000px){
+  #mn{display:block}
+  .ln{display:none;position:absolute;top:calc(100% + 12px);left:0;right:0;flex-direction:column;padding:10px;background:var(--alt);border:3px solid var(--out);border-radius:20px;box-shadow:0 5px 0 var(--edge)}
+  .top.open .ln{display:flex}
+  .top nav .ln a{display:block;padding:10px 14px}
+}
+@media (max-width:560px){
+  .pics.web{grid-template-columns:1fr 1fr}
+  .art:has(.web),.art:has(.one){aspect-ratio:auto;height:250px}
+  .logo{font-size:20px}
+}

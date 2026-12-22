@@ -158,3 +158,26 @@
     });
   }
 })();
+
+/* menu HP */
+(function () {
+  var t = document.querySelector(".top");
+  var m = document.getElementById("mn");
+  function set(o) {
+    t.classList.toggle("open", o);
+    m.setAttribute("aria-expanded", o);
+  }
+  m.addEventListener("click", function () {
+    set(!t.classList.contains("open"));
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target !== m) {
+      set(false);
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      set(false);
+    }
+  });
+})();

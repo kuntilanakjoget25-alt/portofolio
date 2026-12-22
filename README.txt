@@ -28,10 +28,8 @@ YANG PERLU DIISI / DICEK
     (kunci = teks Indonesia persis sama).
 
 MUSIK
-  Lagu bawaan sekarang: audio/lagu.mp3 (Bleachers - Merry Christmas, Please Don't Call).
-  Untuk menggantinya: timpa file audio/lagu.mp3 dan ubah data-title pada
-    <div id="player" data-src="audio/lagu.mp3" data-title="Judul Lagu">
-  Pengunjung tetap bisa memilih lagu sendiri lewat tombol "Pilih lagu".
+  Lagu bawaan: melodi synth dari js/music.js (bebas hak cipta).
+  Pengunjung bisa memilih lagu sendiri lewat tombol "Pilih lagu".
 
 PENYESUAIAN CEPAT
   Ukuran drone ........ js/drone.js, variabel sizePx
