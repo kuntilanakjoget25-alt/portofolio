@@ -9,6 +9,7 @@
     document.body.classList.add("nogl");
     return;
   }
+  var lite = matchMedia("(pointer: coarse), (max-width: 700px)").matches;
   var PI = Math.PI;
   var sin = Math.sin;
   var cos = Math.cos;
@@ -309,7 +310,7 @@
   function resize() {
     cw = innerWidth;
     ch = innerHeight;
-    var k = Math.min(devicePixelRatio || 1, 1.5);
+    var k = Math.min(devicePixelRatio || 1, lite ? 1 : 1.5);
     W = Math.round(cw * k);
     Hh = Math.round(ch * k);
     cv.width = W;
@@ -348,6 +349,9 @@
   function frame(now) {
     if (!rm) {
       requestAnimationFrame(frame);
+    }
+    if (lite && now - last < 30) {
+      return;
     }
     var t = (now - t0) / 1000;
     var dt = Math.min(.05, Math.max(.001, (now - last) / 1000));

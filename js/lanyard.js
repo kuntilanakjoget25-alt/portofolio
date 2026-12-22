@@ -7,6 +7,7 @@
   var strap = lan.querySelector(".strap");
   var hint = d.getElementById("pullhint");
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lite = matchMedia("(pointer: coarse), (max-width: 700px)").matches;
   var D0 = 0;
   var S0 = 84;
   var CH = 0;
@@ -79,6 +80,9 @@
     if (dt <= 0) {
       return;
     }
+    if (!drag && stage.getBoundingClientRect().bottom < 0) {
+      return;
+    }
     if (drag) {
       var p = pv();
       var tx = px - p.x - gx;
@@ -102,7 +106,7 @@
         var h = dt / 3;
         var ax = 0;
         var ay = 1800;
-        if (!rm) {
+        if (!rm && !lite) {
           ax += Math.sin(now / 900) * 55;
         }
         ax -= vx * (rm ? 5 : .5);

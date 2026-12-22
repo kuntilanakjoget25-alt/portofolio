@@ -1293,3 +1293,15 @@ footer {
   .pics.web img{height:auto;aspect-ratio:16/10}
   .pics.one img{height:260px}
 }
+
+/* mode ringan untuk HP */
+@media (pointer:coarse), (max-width:700px){
+  .orbs,.cw{display:none}
+  .top,#player{backdrop-filter:none;background:var(--alt)}
+  .moon,.mt{transform:none}
+  .pc{will-change:auto;transform-style:flat}
+  .pbd{transform:none}
+  .rv{transform:translateY(20px);transition:opacity .4s,transform .4s}
+  .rv.in{transform:none}
+  .pullhint,.bl{animation:none}
+}

@@ -3,6 +3,8 @@
   var d = document;
   var de = d.documentElement;
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lite = matchMedia("(pointer: coarse), (max-width: 700px)").matches;
+  var still = rm || lite;
   /* variabel scroll untuk paralaks */
   var tk = false;
   function sv() {
@@ -12,7 +14,7 @@
     de.style.setProperty("--sy", y);
     de.style.setProperty("--p", (y / dh).toFixed(4));
   }
-  addEventListener("scroll", function () {
+  if (!lite) addEventListener("scroll", function () {
     if (!tk) {
       tk = true;
       requestAnimationFrame(sv);
@@ -93,17 +95,25 @@
     }
   }
   size();
-  addEventListener("resize", size);
+  addEventListener("resize", function () {
+    if (still && innerWidth === W) {
+      return;
+    }
+    size();
+    if (still) {
+      paint(0);
+    }
+  });
   function paint(now) {
     cx.clearRect(0, 0, W, H);
     var t = now / 1000;
     for (var i = 0; i < st.length; i++) {
       var s = st[i];
-      var a = rm ? .7 : .3 + .7 * Math.abs(Math.sin(t * s.sp + s.ph));
+      var a = still ? .7 : .3 + .7 * Math.abs(Math.sin(t * s.sp + s.ph));
       cx.fillStyle = "rgba(222,234,255," + a.toFixed(2) + ")";
       cx.fillRect(s.x, s.y, s.r, s.r);
     }
-    if (!rm) {
+    if (!still) {
       if (!sh && now > nextSh) {
         sh = {
           x: Math.random() * W * .7 + W * .2, y: Math.random() * H * .3, t: now
@@ -130,7 +140,7 @@
         }
       }
     }
-    if (!rm) {
+    if (!still) {
       requestAnimationFrame(paint);
     }
   }
